@@ -878,7 +878,7 @@ body.cart-lock {
    TRANG CHỦ MỚI - phong cách bao tải và nhãn giấy kraft
    (chỉ áp dụng cho trang có <body class="home">)
 ========================================= */
-body.home {
+body.kraft {
   --kraft: #d8bb86;
   --kraft-deep: #b8955a;
   --paper: #efe4cb;
@@ -893,14 +893,14 @@ body.home {
   color: var(--ink);
 }
 
-body.home h1,
-body.home h2,
-body.home h3 {
+body.kraft h1,
+body.kraft h2,
+body.kraft h3 {
   font-family: var(--home-heading);
 }
 
 /* --- Phần đầu trang: nền xanh rừng + nhãn kraft treo --- */
-body.home .hero {
+body.kraft .hero {
   height: auto;
   min-height: 0;
   padding: 72px 20px 88px;
@@ -914,7 +914,7 @@ body.home .hero {
   overflow: hidden;
 }
 
-body.home .hero-inner {
+body.kraft .hero-inner {
   max-width: 1160px;
   margin: 0 auto;
   display: grid;
@@ -923,7 +923,7 @@ body.home .hero-inner {
   align-items: center;
 }
 
-body.home .hero-copy h1 {
+body.kraft .hero-copy h1 {
   font-size: clamp(2.4rem, 5.2vw, 4.2rem);
   font-weight: 800;
   line-height: 1.12;
@@ -932,7 +932,7 @@ body.home .hero-copy h1 {
   text-shadow: none;
 }
 
-body.home .hero-copy p {
+body.kraft .hero-copy p {
   font-size: 1.1rem;
   line-height: 1.7;
   max-width: 34em;
@@ -940,28 +940,28 @@ body.home .hero-copy p {
   color: rgba(247, 239, 220, 0.9);
 }
 
-body.home .hero-actions {
+body.kraft .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
 }
 
-body.home .btn {
+body.kraft .btn {
   font-family: var(--home-body);
   font-weight: 600;
   letter-spacing: 0.3px;
   border-radius: 3px;
 }
 
-body.home .btn:focus-visible,
-body.home a:focus-visible,
-body.home select:focus-visible {
+body.kraft .btn:focus-visible,
+body.kraft a:focus-visible,
+body.kraft select:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
 /* Nhãn kraft treo bằng dây: điểm nhấn duy nhất của trang */
-body.home .hero-tag {
+body.kraft .hero-tag {
   position: relative;
   justify-self: center;
   width: min(100%, 360px);
@@ -976,7 +976,7 @@ body.home .hero-tag {
   animation: tag-settle 1.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
-body.home .hero-tag::before {
+body.kraft .hero-tag::before {
   content: '';
   position: absolute;
   top: 14px;
@@ -989,7 +989,7 @@ body.home .hero-tag::before {
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6);
 }
 
-body.home .hero-tag::after {
+body.kraft .hero-tag::after {
   content: '';
   position: absolute;
   top: -46px;
@@ -1001,7 +1001,7 @@ body.home .hero-tag::after {
   border-radius: 2px;
 }
 
-body.home .hero-tag img {
+body.kraft .hero-tag img {
   display: block;
   width: 100%;
   height: auto;
@@ -1014,47 +1014,47 @@ body.home .hero-tag img {
 }
 
 /* --- Dải đặc điểm --- */
-body.home .features {
+body.kraft .features {
   background: var(--kraft);
   color: var(--ink);
   padding: 28px 20px;
   border-bottom: 1px solid rgba(42, 26, 14, 0.25);
 }
 
-body.home .features-grid {
+body.kraft .features-grid {
   max-width: 1160px;
   gap: 0;
   text-align: left;
 }
 
-body.home .feature-item {
+body.kraft .feature-item {
   padding: 6px 24px;
   border-left: 1px solid rgba(42, 26, 14, 0.3);
 }
 
-body.home .feature-item:first-child {
+body.kraft .feature-item:first-child {
   border-left: none;
   padding-left: 0;
 }
 
-body.home .feature-item h3 {
+body.kraft .feature-item h3 {
   color: var(--ink);
   font-size: 1.15rem;
   margin-bottom: 2px;
 }
 
-body.home .feature-item p {
+body.kraft .feature-item p {
   color: var(--ink-soft);
   opacity: 1;
   font-size: 0.92rem;
 }
 
 /* --- Sản phẩm: thẻ như nhãn dán giấy --- */
-body.home .products-section {
+body.kraft .products-section {
   padding: 72px 20px 56px;
 }
 
-body.home .section-title {
+body.kraft .section-title {
   text-align: left;
   font-size: clamp(1.8rem, 3.4vw, 2.5rem);
   font-weight: 800;
@@ -1062,14 +1062,14 @@ body.home .section-title {
   margin-bottom: 36px;
 }
 
-body.home .section-title::after {
+body.kraft .section-title::after {
   margin: 14px 0 0;
   width: 72px;
   height: 4px;
   background: var(--green-deep);
 }
 
-body.home .product-card {
+body.kraft .product-card {
   background: var(--paper-light);
   border-radius: 4px;
   box-shadow: 0 2px 0 rgba(42, 26, 14, 0.12), 0 10px 24px rgba(42, 26, 14, 0.1);
@@ -1079,53 +1079,53 @@ body.home .product-card {
   text-align: left;
 }
 
-body.home .product-card:hover {
+body.kraft .product-card:hover {
   transform: none;
   box-shadow: 0 2px 0 rgba(42, 26, 14, 0.12), 0 14px 28px rgba(42, 26, 14, 0.16);
 }
 
-body.home .product-card img {
+body.kraft .product-card img {
   height: 230px;
   border-radius: 4px 4px 0 0;
 }
 
-body.home .product-card h3,
-body.home .product-card .product-price,
-body.home .product-card .product-options,
-body.home .product-card .add-to-cart {
+body.kraft .product-card h3,
+body.kraft .product-card .product-price,
+body.kraft .product-card .product-options,
+body.kraft .product-card .add-to-cart {
   margin-left: 24px;
   margin-right: 24px;
 }
 
-body.home .product-card h3 {
+body.kraft .product-card h3 {
   font-size: 1.3rem;
   font-weight: 800;
   margin-top: 20px;
   color: var(--green-deep);
 }
 
-body.home .product-options label {
+body.kraft .product-options label {
   white-space: nowrap;
 }
 
-body.home .product-options .product-variant {
+body.kraft .product-options .product-variant {
   min-width: 0;
   flex: 1 1 auto;
   max-width: 100%;
 }
 
-body.home .product-card .product-price {
+body.kraft .product-card .product-price {
   color: var(--gold-text);
   font-family: var(--home-heading);
   font-size: 1.2rem;
   font-weight: 800;
 }
 
-body.home .product-card .add-to-cart {
+body.kraft .product-card .add-to-cart {
   width: calc(100% - 48px);
 }
 
-body.home .products-more {
+body.kraft .products-more {
   display: block;
   width: max-content;
   margin: 36px 0 0;
@@ -1135,71 +1135,210 @@ body.home .products-more {
   padding-bottom: 2px;
 }
 
-body.home .products-more:hover {
+body.kraft .products-more:hover {
   color: var(--gold-text);
   border-color: var(--gold-text);
 }
 
 /* --- Dải kêu gọi làm đại lý --- */
-body.home .agent-band {
+body.kraft .agent-band {
   background: var(--kraft);
   padding: 56px 20px;
   margin-top: 24px;
 }
 
-body.home .agent-inner {
+body.kraft .agent-inner {
   max-width: 1160px;
   margin: 0 auto;
 }
 
-body.home .agent-inner h2 {
+body.kraft .agent-inner h2 {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 8px;
 }
 
-body.home .agent-inner p {
+body.kraft .agent-inner p {
   color: var(--ink-soft);
   margin-bottom: 24px;
 }
 
-body.home .agent-band .btn-outline {
+body.kraft .agent-band .btn-outline {
   color: var(--green-deep);
   border-color: var(--green-deep);
 }
 
-body.home .agent-band .btn-outline:hover {
+body.kraft .agent-band .btn-outline:hover {
   background: var(--green-deep);
   color: var(--paper);
 }
 
-body.home footer {
+body.kraft footer {
   margin-top: 0;
 }
 
 @media (max-width: 768px) {
-  body.home .hero {
+  body.kraft .hero {
     padding: 48px 20px 64px;
   }
-  body.home .hero-inner {
+  body.kraft .hero-inner {
     grid-template-columns: 1fr;
     gap: 64px;
   }
-  body.home .hero-tag {
+  body.kraft .hero-tag {
     width: min(78%, 300px);
   }
-  body.home .feature-item {
+  body.kraft .feature-item {
     padding: 10px 14px;
   }
-  body.home .feature-item:nth-child(odd) {
+  body.kraft .feature-item:nth-child(odd) {
     border-left: none;
     padding-left: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.home .hero-tag {
+  body.kraft .hero-tag {
     animation: none;
   }
+}
+
+/* --- Các trang con: đồng bộ phong cách kraft --- */
+body.kraft .page-header {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 7px),
+    var(--green-deep);
+  padding: 56px 20px;
+  text-align: left;
+}
+
+body.kraft .page-header h1 {
+  max-width: 1160px;
+  margin: 0 auto;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  color: var(--paper);
+}
+
+body.kraft .page-header + .products-section {
+  padding-top: 56px;
+}
+
+body.kraft .about-content {
+  max-width: 1160px;
+  gap: 56px;
+  margin: 64px auto;
+}
+
+body.kraft .about-content img {
+  padding: 10px;
+  background: var(--paper-light);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(42, 26, 14, 0.12), 0 14px 30px rgba(42, 26, 14, 0.18);
+  transform: rotate(-1.5deg);
+}
+
+body.kraft .about-text h2,
+body.kraft .contact-info h2,
+body.kraft .contact-form h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+body.kraft .about-text p {
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+body.kraft .process-section {
+  background: var(--kraft);
+  max-width: none;
+  padding: 64px 20px;
+}
+
+body.kraft .process-section > * {
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.kraft .process-section .section-title::after {
+  background: var(--ink);
+}
+
+body.kraft .step-card {
+  padding: 30px 28px 32px;
+}
+
+body.kraft .step-card h3 {
+  margin: 0 0 10px;
+  color: var(--gold-text);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+body.kraft .step-card p {
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+body.kraft .contact-container {
+  max-width: 1160px;
+  gap: 56px;
+}
+
+body.kraft .contact-info p {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+body.kraft .qr-box {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--paper-light);
+  border: 1px dashed rgba(42, 26, 14, 0.45);
+  border-radius: 4px;
+}
+
+body.kraft .contact-info iframe {
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(42, 26, 14, 0.12), 0 10px 24px rgba(42, 26, 14, 0.12);
+}
+
+body.kraft .contact-form input,
+body.kraft .contact-form textarea {
+  background: var(--paper-light);
+  border: 1px solid rgba(42, 26, 14, 0.4);
+  border-radius: 3px;
+  padding: 13px 14px;
+  font-family: var(--home-body);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+body.kraft .contact-form input:focus,
+body.kraft .contact-form textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--green-deep);
+}
+
+body.kraft .contact-form .btn {
+  align-self: flex-start;
+}
+
+body.kraft .contact-info .btn-outline {
+  color: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+body.kraft .contact-info .btn-outline:hover {
+  background: var(--green-deep);
+  color: var(--paper);
 }
