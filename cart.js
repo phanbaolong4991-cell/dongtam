@@ -493,7 +493,7 @@
     lines.push('');
     lines.push('Sản phẩm:');
     cart.forEach(function (i, idx) {
-      lines.push((idx + 1) + '. ' + i.name + ' (' + i.label + ') x ' + i.qty +
+      lines.push((idx + 1) + '. ' + i.name + ': ' + i.label + ' x ' + i.qty +
         ' = ' + formatMoney(i.price * i.qty));
     });
     lines.push('');
