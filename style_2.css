@@ -873,3 +873,333 @@ body.cart-lock {
     order: 2;
   }
 }
+
+/* =========================================
+   TRANG CHỦ MỚI - phong cách bao tải và nhãn giấy kraft
+   (chỉ áp dụng cho trang có <body class="home">)
+========================================= */
+body.home {
+  --kraft: #d8bb86;
+  --kraft-deep: #b8955a;
+  --paper: #efe4cb;
+  --paper-light: #f7efdc;
+  --ink: #2a1a0e;
+  --ink-soft: #5a4630;
+  --gold-text: #6b5000; /* chữ vàng trên nền giấy, tương phản >= 4.5:1 */
+  --home-heading: 'Bitter', 'Playfair Display', Georgia, serif;
+  --home-body: 'Be Vietnam Pro', 'Montserrat', sans-serif;
+  font-family: var(--home-body);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body.home h1,
+body.home h2,
+body.home h3 {
+  font-family: var(--home-heading);
+}
+
+/* --- Phần đầu trang: nền xanh rừng + nhãn kraft treo --- */
+body.home .hero {
+  height: auto;
+  min-height: 0;
+  padding: 72px 20px 88px;
+  text-align: left;
+  display: block;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 7px),
+    var(--green-deep);
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+body.home .hero-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+body.home .hero-copy h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--paper);
+  margin-bottom: 22px;
+  text-shadow: none;
+}
+
+body.home .hero-copy p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 34em;
+  margin: 0 0 32px;
+  color: rgba(247, 239, 220, 0.9);
+}
+
+body.home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+body.home .btn {
+  font-family: var(--home-body);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 3px;
+}
+
+body.home .btn:focus-visible,
+body.home a:focus-visible,
+body.home select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Nhãn kraft treo bằng dây: điểm nhấn duy nhất của trang */
+body.home .hero-tag {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 360px);
+  padding: 34px 28px 28px;
+  background:
+    repeating-linear-gradient(90deg, rgba(120, 80, 30, 0.05) 0 1px, transparent 1px 5px),
+    var(--kraft);
+  border-radius: 6px 6px 18px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 6px var(--kraft), inset 0 0 0 7px rgba(42, 26, 14, 0.35);
+  transform: rotate(3deg);
+  transform-origin: 50% -30px;
+  animation: tag-settle 1.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+body.home .hero-tag::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--green-deep);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+body.home .hero-tag::after {
+  content: '';
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  width: 4px;
+  height: 56px;
+  margin-left: -2px;
+  background: repeating-linear-gradient(180deg, #8a6a3a 0 4px, #6f5329 4px 8px);
+  border-radius: 2px;
+}
+
+body.home .hero-tag img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+}
+
+@keyframes tag-settle {
+  0% { transform: rotate(-9deg); }
+  100% { transform: rotate(3deg); }
+}
+
+/* --- Dải đặc điểm --- */
+body.home .features {
+  background: var(--kraft);
+  color: var(--ink);
+  padding: 28px 20px;
+  border-bottom: 1px solid rgba(42, 26, 14, 0.25);
+}
+
+body.home .features-grid {
+  max-width: 1160px;
+  gap: 0;
+  text-align: left;
+}
+
+body.home .feature-item {
+  padding: 6px 24px;
+  border-left: 1px solid rgba(42, 26, 14, 0.3);
+}
+
+body.home .feature-item:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+body.home .feature-item h3 {
+  color: var(--ink);
+  font-size: 1.15rem;
+  margin-bottom: 2px;
+}
+
+body.home .feature-item p {
+  color: var(--ink-soft);
+  opacity: 1;
+  font-size: 0.92rem;
+}
+
+/* --- Sản phẩm: thẻ như nhãn dán giấy --- */
+body.home .products-section {
+  padding: 72px 20px 56px;
+}
+
+body.home .section-title {
+  text-align: left;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--green-deep);
+  margin-bottom: 36px;
+}
+
+body.home .section-title::after {
+  margin: 14px 0 0;
+  width: 72px;
+  height: 4px;
+  background: var(--green-deep);
+}
+
+body.home .product-card {
+  background: var(--paper-light);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(42, 26, 14, 0.12), 0 10px 24px rgba(42, 26, 14, 0.1);
+  outline: 1px solid rgba(42, 26, 14, 0.28);
+  outline-offset: -8px;
+  padding: 0 0 26px;
+  text-align: left;
+}
+
+body.home .product-card:hover {
+  transform: none;
+  box-shadow: 0 2px 0 rgba(42, 26, 14, 0.12), 0 14px 28px rgba(42, 26, 14, 0.16);
+}
+
+body.home .product-card img {
+  height: 230px;
+  border-radius: 4px 4px 0 0;
+}
+
+body.home .product-card h3,
+body.home .product-card .product-price,
+body.home .product-card .product-options,
+body.home .product-card .add-to-cart {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+
+body.home .product-card h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-top: 20px;
+  color: var(--green-deep);
+}
+
+body.home .product-options label {
+  white-space: nowrap;
+}
+
+body.home .product-options .product-variant {
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+
+body.home .product-card .product-price {
+  color: var(--gold-text);
+  font-family: var(--home-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+body.home .product-card .add-to-cart {
+  width: calc(100% - 48px);
+}
+
+body.home .products-more {
+  display: block;
+  width: max-content;
+  margin: 36px 0 0;
+  color: var(--green-deep);
+  font-weight: 600;
+  border-bottom: 2px solid var(--green-deep);
+  padding-bottom: 2px;
+}
+
+body.home .products-more:hover {
+  color: var(--gold-text);
+  border-color: var(--gold-text);
+}
+
+/* --- Dải kêu gọi làm đại lý --- */
+body.home .agent-band {
+  background: var(--kraft);
+  padding: 56px 20px;
+  margin-top: 24px;
+}
+
+body.home .agent-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+body.home .agent-inner h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+body.home .agent-inner p {
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+body.home .agent-band .btn-outline {
+  color: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+body.home .agent-band .btn-outline:hover {
+  background: var(--green-deep);
+  color: var(--paper);
+}
+
+body.home footer {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  body.home .hero {
+    padding: 48px 20px 64px;
+  }
+  body.home .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  body.home .hero-tag {
+    width: min(78%, 300px);
+  }
+  body.home .feature-item {
+    padding: 10px 14px;
+  }
+  body.home .feature-item:nth-child(odd) {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home .hero-tag {
+    animation: none;
+  }
+}
