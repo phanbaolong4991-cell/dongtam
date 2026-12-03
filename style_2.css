@@ -1604,24 +1604,24 @@ body.kraft .cart-empty {
 
   .quick-contact {
     position: fixed;
-    right: 16px;
-    bottom: 16px;
+    right: 10px;
+    bottom: 10px;
     z-index: 900;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .quick-contact a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     font-family: var(--home-body, 'Montserrat', sans-serif);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
   }
 
@@ -1632,8 +1632,8 @@ body.kraft .cart-empty {
   }
 
   .quick-contact .qc-call svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   .quick-contact .qc-zalo {
@@ -1647,7 +1647,7 @@ body.kraft .cart-empty {
   }
 
   body.kraft .cart-toast {
-    bottom: 92px;
+    bottom: 80px;
   }
 
   /* Chừa chỗ cuối trang để nút nổi không che chữ */
