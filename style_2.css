@@ -1437,3 +1437,244 @@ body.kraft .policy-date {
     justify-content: center;
   }
 }
+
+/* =========================================
+   ĐỢT 2: giỏ hàng, nút nổi, thanh menu (phong cách kraft)
+========================================= */
+
+/* --- Thanh menu --- */
+body.kraft header {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+body.kraft .logo {
+  font-family: var(--home-heading);
+  font-weight: 800;
+}
+
+body.kraft .nav-links a {
+  font-family: var(--home-body);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+body.kraft .nav-links a:hover,
+body.kraft .nav-links a.active {
+  border-bottom-color: var(--gold);
+}
+
+body.kraft .nav-links a:focus-visible,
+body.kraft .logo:focus-visible,
+body.kraft .mobile-menu-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* --- Giỏ hàng --- */
+body.kraft .cart-drawer {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--home-body);
+}
+
+body.kraft .cart-head {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 7px),
+    var(--green-deep);
+  border-bottom: 3px solid var(--gold);
+}
+
+body.kraft .cart-head h2 {
+  font-family: var(--home-heading);
+  font-weight: 800;
+  color: var(--paper);
+}
+
+body.kraft .cart-drawer button,
+body.kraft .cart-toast button {
+  font-family: var(--home-body);
+}
+
+body.kraft .cart-item {
+  border-bottom: 1px solid rgba(42, 26, 14, 0.2);
+}
+
+body.kraft .cart-item-info strong {
+  font-family: var(--home-heading);
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+body.kraft .cart-item-info span {
+  color: var(--ink-soft);
+}
+
+body.kraft .cart-item-line {
+  color: var(--gold-text);
+}
+
+body.kraft .cart-qty button {
+  background: var(--paper-light);
+  border: 1px solid rgba(42, 26, 14, 0.4);
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+body.kraft .cart-qty button:hover {
+  background: var(--kraft);
+}
+
+body.kraft .cart-total {
+  font-family: var(--home-heading);
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+body.kraft .cart-form {
+  border-top: 2px solid var(--kraft-deep);
+}
+
+body.kraft .cart-form h3 {
+  font-family: var(--home-heading);
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+body.kraft .cart-form input,
+body.kraft .cart-form textarea {
+  background: var(--paper-light);
+  border: 1px solid rgba(42, 26, 14, 0.4);
+  border-radius: 3px;
+  font-family: var(--home-body);
+  color: var(--ink);
+}
+
+body.kraft .cart-msg.info,
+body.kraft .cart-note {
+  color: var(--ink-soft);
+}
+
+body.kraft .cart-confirm h3 {
+  font-family: var(--home-heading);
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+body.kraft .cart-confirm-code {
+  padding: 14px;
+  background: var(--kraft);
+  border: 2px dashed var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--home-heading);
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+}
+
+body.kraft .cart-link-btn {
+  color: var(--gold-text);
+}
+
+body.kraft .cart-empty {
+  color: var(--ink);
+}
+
+/* --- Nút Gọi và Zalo nổi (chỉ hiện trên điện thoại) --- */
+.quick-contact {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body.kraft .nav-links {
+    gap: 0;
+    top: 100%;
+    padding: 8px 20px 16px;
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  body.kraft .nav-links a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .quick-contact {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quick-contact a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    font-family: var(--home-body, 'Montserrat', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .quick-contact .qc-call {
+    background: var(--green-deep);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+  }
+
+  .quick-contact .qc-call svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .quick-contact .qc-zalo {
+    background: var(--gold);
+    color: var(--green-deep);
+  }
+
+  .quick-contact a:focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: 2px;
+  }
+
+  body.kraft .cart-toast {
+    bottom: 92px;
+  }
+
+  /* Chừa chỗ cuối trang để nút nổi không che chữ */
+  body.kraft footer {
+    padding-bottom: 80px;
+  }
+}
+
+/* --- Trang 404 --- */
+body.kraft .not-found {
+  max-width: 1160px;
+  margin: 72px auto;
+  padding: 0 20px;
+}
+
+body.kraft .not-found p {
+  max-width: 36em;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+body.kraft .not-found .hero-actions .btn-outline {
+  color: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+body.kraft .not-found .hero-actions .btn-outline:hover {
+  background: var(--green-deep);
+  color: var(--paper);
+}

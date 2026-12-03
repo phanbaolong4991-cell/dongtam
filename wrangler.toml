@@ -9,3 +9,6 @@ compatibility_date = "2026-11-18"
 # Thư mục chứa các file website (index.html, css,...)
 # Vì các file của bạn đang nằm ngay ở ngoài cùng, chúng ta dùng dấu "." (nghĩa là thư mục gốc)
 directory = "."
+
+# Trang báo lỗi: khi khách gõ sai địa chỉ thì hiện 404.html
+not_found_handling = "404-page"
