@@ -1678,3 +1678,183 @@ body.kraft .not-found .hero-actions .btn-outline:hover {
   background: var(--green-deep);
   color: var(--paper);
 }
+
+/* =========================================
+   ĐỢT 3: hoa văn đồng tâm (trống đồng Đông Sơn) và chuyển động tinh tế
+========================================= */
+body.kraft {
+  --frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 12 L9 3 L18 12 L27 3 L36 12' fill='none' stroke='%23d4af37' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='8.4' r='1.4' fill='%23d4af37'/%3E%3Ccircle cx='27' cy='8.4' r='1.4' fill='%23d4af37'/%3E%3C/svg%3E");
+}
+
+/* --- Dải hoa văn răng cưa và chấm tròn --- */
+body.kraft .hero,
+body.kraft .page-header,
+body.kraft footer {
+  position: relative;
+}
+
+body.kraft .hero::after,
+body.kraft .page-header::after,
+body.kraft footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: var(--frieze) repeat-x center / 36px 14px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+body.kraft .hero::after,
+body.kraft .page-header::after {
+  bottom: 0;
+}
+
+body.kraft footer::before {
+  top: 0;
+}
+
+/* --- Vòng đồng tâm phía sau nhãn kraft --- */
+body.kraft .hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-self: center;
+  width: 100%;
+}
+
+body.kraft .hero-visual::before,
+body.kraft .hero-visual::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(560px, 150%);
+  aspect-ratio: 1;
+  margin: calc(min(560px, 150%) / -2) 0 0 calc(min(560px, 150%) / -2);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,
+    transparent 0 26px, rgba(212, 175, 55, 0.32) 26px 28px);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  pointer-events: none;
+  animation: ring-out 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+body.kraft .hero-visual::after {
+  width: min(380px, 100%);
+  margin: calc(min(380px, 100%) / -2) 0 0 calc(min(380px, 100%) / -2);
+  animation-delay: 0.35s;
+  opacity: 0.8;
+}
+
+body.kraft .hero-visual .hero-tag {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ring-out {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Chữ ở phần đầu trang hiện lần lượt, một lần khi mở trang --- */
+body.kraft .hero-copy > * {
+  animation: hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+body.kraft .hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+body.kraft .hero-copy > :nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes hero-in {
+  0% { opacity: 0; translate: 0 14px; }
+  100% { opacity: 1; translate: none; }
+}
+
+/* --- Hiện dần khi cuộn tới (do ui.js thêm lớp) --- */
+.reveal {
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 0.6s ease var(--d, 0ms),
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    box-shadow 0.25s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  translate: none;
+}
+
+/* --- Menu thu gọn nhẹ khi cuộn --- */
+body.kraft header .header-container {
+  transition: padding 0.25s ease;
+}
+
+body.kraft header {
+  transition: box-shadow 0.25s ease;
+}
+
+body.kraft header.scrolled .header-container {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+body.kraft header.scrolled {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* --- Phản hồi khi rê chuột và bấm --- */
+body.kraft .product-card img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  body.kraft .product-card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+body.kraft .btn {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+body.kraft .btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+body.kraft .footer-social a:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.kraft .hero-visual::before,
+  body.kraft .hero-visual::after,
+  body.kraft .hero-copy > *,
+  body.kraft .hero-tag {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  body.kraft .product-card:hover img {
+    transform: none;
+  }
+}
+
+/* Nút viền trên nền xanh đậm (phần đầu trang): dùng vàng sáng để dễ đọc */
+body.kraft .hero .btn-outline {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+body.kraft .hero .btn-outline:hover {
+  background: var(--gold);
+  color: var(--green-deep);
+}
