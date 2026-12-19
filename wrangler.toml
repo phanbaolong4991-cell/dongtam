@@ -12,3 +12,7 @@ directory = "."
 
 # Trang báo lỗi: khi khách gõ sai địa chỉ thì hiện 404.html
 not_found_handling = "404-page"
+
+# Bật tính năng xem thử: mỗi Pull Request sẽ có một địa chỉ riêng để xem trước khi Merge.
+# Khối này được phép để trống.
+[previews]
