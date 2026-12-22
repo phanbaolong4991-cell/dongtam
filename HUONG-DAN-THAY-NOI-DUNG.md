@@ -1,16 +1,15 @@
 # Hướng dẫn thay nội dung trang chủ
 
-Các mục mới của trang chủ đang dùng **ảnh mẫu** và **chữ mẫu** để bạn xem bố cục. Khi có nội dung thật, làm theo hướng dẫn dưới đây. Nếu không muốn tự làm, bạn gửi ảnh và chữ cho Claude, Claude sẽ thay giúp.
+Các mục mới của trang chủ đang dùng **ảnh tạm** và **chữ mẫu** để bạn xem bố cục. Khi có nội dung thật, làm theo hướng dẫn dưới đây. Nếu không muốn tự làm, bạn gửi ảnh và chữ cho Claude, Claude sẽ thay giúp.
 
 ## 1. Thay ảnh
 
-Ảnh nằm trong thư mục `anh/`. Mỗi ảnh mẫu có ghi tên tệp ngay trên ảnh. **Giữ nguyên tên tệp và đuôi `.webp`** thì website tự đổi.
+Hiện các ảnh là **ảnh tạm lấy từ mạng (Unsplash)**. Nếu một ảnh không tải được, website tự hiện ảnh mẫu trong thư mục `anh/`. Khi có ảnh thật:
 
-| Tên tệp | Dùng ở đâu |
-| --- | --- |
-| `cau-chuyen.webp` | Mục "Câu Chuyện Thương Hiệu" |
-| `quy-trinh-1.webp`, `quy-trinh-2.webp`, `quy-trinh-3.webp` | Ba bước "Quy Trình Rang Mộc" |
-| `khong-gian-1.webp` đến `khong-gian-6.webp` | Mục "Không Gian Và Xưởng Rang" |
+1. Tải ảnh thật lên thư mục `anh/` (đặt tên không dấu, ví dụ `xuong-rang.webp`).
+2. Trong `index.html`, tìm ảnh cần đổi, thay đường dẫn trong `src="..."` bằng `anh/xuong-rang.webp`, và xóa phần `onerror="..."` ngay sau đó.
+
+Các ảnh tạm gồm: `cau-chuyen` (Câu Chuyện), `quy-trinh-1..3` (ba bước rang), `khong-gian-1..6` (Không Gian Và Xưởng Rang).
 
 Khuyến nghị ảnh: ngang (tỷ lệ 4:3, ví dụ 1200 x 900 điểm ảnh), định dạng `.webp`, nặng dưới 300 KB để trang tải nhanh. Có thể chuyển ảnh sang `.webp` ở trang squoosh.app (miễn phí).
 
