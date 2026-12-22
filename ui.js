@@ -17,7 +17,8 @@
 
   var selectors = [
     '.product-card', '.step-card', '.feature-item',
-    '.about-content > *', '.contact-container > *', '.agent-inner > *'
+    '.about-content > *', '.contact-container > *', '.agent-inner > *',
+    '.process-step', '.gallery-grid figure', '.visit-info', '.visit-map'
   ];
   var els = document.querySelectorAll(selectors.join(','));
   var viewH = window.innerHeight;
@@ -40,10 +41,26 @@
     io.observe(el);
   });
 
+  // Đường nối ba bước quy trình được vẽ dần khi cuộn tới
+  var line = document.querySelector('.process-steps');
+  if (line) {
+    line.classList.add('line-pending');
+    var lineIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          line.classList.remove('line-pending');
+          lineIo.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    lineIo.observe(line);
+  }
+
   // Phòng hờ: sau 4 giây hiện nốt mọi thứ còn ẩn
   setTimeout(function () {
     Array.prototype.forEach.call(document.querySelectorAll('.reveal:not(.in)'), function (el) {
       el.classList.add('in');
     });
+    if (line) line.classList.remove('line-pending');
   }, 4000);
 })();
