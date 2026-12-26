@@ -16,27 +16,10 @@
     // Số điện thoại hiển thị khi cần khách gọi trực tiếp
     hotline: '0338 851 369',
     storeName: 'Đồng Tâm D&T Coffee',
-    // TẠM THỜI: true = nút sản phẩm chỉ mở Zalo của quán, không dùng giỏ hàng.
-    // Khi bộ máy hoàn thiện, đổi thành false để dùng lại giỏ hàng.
-    zaloOnly: true
+    // TẠM THỜI: true = bấm giỏ hàng hoặc nút thêm vào giỏ sẽ hiện thông báo
+    // "đang hoàn thiện, liên hệ Zalo". Khi bộ máy hoàn thiện, đổi thành false.
+    comingSoon: true
   };
-
-  // ---------- CHẾ ĐỘ CHỈ DÙNG ZALO (tạm thời) ----------
-  if (CONFIG.zaloOnly) {
-    var zaloUrl = 'https://zalo.me/' + CONFIG.zaloPhone;
-    var zaloBtns = document.querySelectorAll('.add-to-cart');
-    for (var zi = 0; zi < zaloBtns.length; zi++) {
-      var zb = zaloBtns[zi];
-      var za = document.createElement('a');
-      za.className = zb.className.replace('add-to-cart', 'zalo-order');
-      za.href = zaloUrl;
-      za.target = '_blank';
-      za.rel = 'noopener';
-      za.textContent = 'Đặt Qua Zalo';
-      zb.parentNode.replaceChild(za, zb);
-    }
-    return;
-  }
 
   var STORAGE_KEY = 'dt_cart_v1';
   var MAX_QTY = 99;
@@ -665,6 +648,65 @@
     render();
     closeDrawer();
   });
+
+  // ---------- THÔNG BÁO "ĐANG HOÀN THIỆN" (tạm thời) ----------
+  if (CONFIG.comingSoon) {
+    var soonOverlay = el('div', 'soon-overlay');
+    soonOverlay.setAttribute('aria-hidden', 'true');
+    var soonBox = el('div', 'soon-box');
+    soonBox.setAttribute('role', 'dialog');
+    soonBox.setAttribute('aria-modal', 'true');
+    soonBox.setAttribute('aria-labelledby', 'soonTitle');
+    var soonClose = el('button', 'soon-close', '\u00d7');
+    soonClose.type = 'button';
+    soonClose.setAttribute('aria-label', 'Đóng thông báo');
+    var soonTitle = el('h2', null, 'Tính năng đang hoàn thiện');
+    soonTitle.id = 'soonTitle';
+    var soonText = el('p', null, 'Chức năng giỏ hàng đang được hoàn thiện. Xin vui lòng liên hệ qua Zalo hoặc gọi điện để đặt hàng.');
+    var soonActions = el('div', 'soon-actions');
+    var soonZalo = el('a', 'btn', 'Nhắn Zalo');
+    soonZalo.href = 'https://zalo.me/' + CONFIG.zaloPhone;
+    soonZalo.target = '_blank';
+    soonZalo.rel = 'noopener';
+    var soonCall = el('a', 'btn btn-outline', 'Gọi ' + CONFIG.hotline);
+    soonCall.href = 'tel:' + CONFIG.zaloPhone;
+    soonActions.appendChild(soonZalo);
+    soonActions.appendChild(soonCall);
+    soonBox.appendChild(soonClose);
+    soonBox.appendChild(soonTitle);
+    soonBox.appendChild(soonText);
+    soonBox.appendChild(soonActions);
+    soonOverlay.appendChild(soonBox);
+    document.body.appendChild(soonOverlay);
+
+    var soonLastFocus = null;
+    function openSoon() {
+      soonLastFocus = document.activeElement;
+      soonOverlay.classList.add('open');
+      soonOverlay.setAttribute('aria-hidden', 'false');
+      soonClose.focus();
+    }
+    function closeSoon() {
+      soonOverlay.classList.remove('open');
+      soonOverlay.setAttribute('aria-hidden', 'true');
+      if (soonLastFocus && soonLastFocus.focus) soonLastFocus.focus();
+    }
+    soonClose.addEventListener('click', closeSoon);
+    soonOverlay.addEventListener('click', function (e) {
+      if (e.target === soonOverlay) closeSoon();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && soonOverlay.classList.contains('open')) closeSoon();
+    });
+    // Chặn giỏ hàng thật, hiện thông báo thay thế (chạy trước các xử lý khác)
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.cart-btn, .add-to-cart, .cart-toast button')) {
+        e.preventDefault();
+        e.stopPropagation();
+        openSoon();
+      }
+    }, true);
+  }
 
   render();
 })();
