@@ -15,7 +15,10 @@
     scriptUrl: 'https://script.google.com/macros/s/AKfycbyk-E6cIVqMfF6A0bu1lKSHbFTK6NR53EgfcpiVWR_3qaniXMVclkEiSQADG2r71Bpu/exec',
     // Số điện thoại hiển thị khi cần khách gọi trực tiếp
     hotline: '0338 851 369',
-    storeName: 'Đồng Tâm D&T Coffee'
+    storeName: 'Đồng Tâm D&T Coffee',
+    // TẠM THỜI: true = bấm giỏ hàng hoặc nút thêm vào giỏ sẽ hiện thông báo
+    // "đang hoàn thiện, liên hệ Zalo". Khi bộ máy hoàn thiện, đổi thành false.
+    comingSoon: true
   };
 
   var STORAGE_KEY = 'dt_cart_v1';
@@ -645,6 +648,70 @@
     render();
     closeDrawer();
   });
+
+  // ---------- THÔNG BÁO "ĐANG HOÀN THIỆN" (tạm thời) ----------
+  if (CONFIG.comingSoon) {
+    var soonOverlay = el('div', 'soon-overlay');
+    soonOverlay.setAttribute('aria-hidden', 'true');
+    var soonBox = el('div', 'soon-box');
+    soonBox.setAttribute('role', 'dialog');
+    soonBox.setAttribute('aria-modal', 'true');
+    soonBox.setAttribute('aria-labelledby', 'soonTitle');
+    var soonClose = el('button', 'soon-close', '\u00d7');
+    soonClose.type = 'button';
+    soonClose.setAttribute('aria-label', 'Đóng thông báo');
+    var soonTitle = el('h2', null, 'Tính năng đang hoàn thiện');
+    soonTitle.id = 'soonTitle';
+    var soonText = el('p', null, 'Chức năng giỏ hàng đang được hoàn thiện. Xin vui lòng liên hệ qua Zalo hoặc gọi điện để đặt hàng.');
+    var soonActions = el('div', 'soon-actions');
+    var soonZalo = el('a', 'btn', 'Zalo John Phan');
+    soonZalo.href = 'https://zalo.me/' + CONFIG.zaloPhone;
+    soonZalo.target = '_blank';
+    soonZalo.rel = 'noopener';
+    var soonCall = el('a', 'btn btn-outline', 'Gọi ' + CONFIG.hotline);
+    soonCall.href = 'tel:' + CONFIG.zaloPhone;
+    var soonZalo2 = el('a', 'btn', 'Zalo Anh Công');
+    soonZalo2.href = 'https://zalo.me/0379299299';
+    soonZalo2.target = '_blank';
+    soonZalo2.rel = 'noopener';
+    soonActions.appendChild(soonZalo);
+    soonActions.appendChild(soonZalo2);
+    soonActions.appendChild(soonCall);
+    soonBox.appendChild(soonClose);
+    soonBox.appendChild(soonTitle);
+    soonBox.appendChild(soonText);
+    soonBox.appendChild(soonActions);
+    soonOverlay.appendChild(soonBox);
+    document.body.appendChild(soonOverlay);
+
+    var soonLastFocus = null;
+    function openSoon() {
+      soonLastFocus = document.activeElement;
+      soonOverlay.classList.add('open');
+      soonOverlay.setAttribute('aria-hidden', 'false');
+      soonClose.focus();
+    }
+    function closeSoon() {
+      soonOverlay.classList.remove('open');
+      soonOverlay.setAttribute('aria-hidden', 'true');
+      if (soonLastFocus && soonLastFocus.focus) soonLastFocus.focus();
+    }
+    soonClose.addEventListener('click', closeSoon);
+    soonOverlay.addEventListener('click', function (e) {
+      if (e.target === soonOverlay) closeSoon();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && soonOverlay.classList.contains('open')) closeSoon();
+    });
+    // Chặn giỏ hàng thật, hiện thông báo thay thế (chạy trước các xử lý khác)
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.cart-btn, .add-to-cart, .cart-toast button')) {
+        e.preventDefault();
+        e.stopPropagation();
+        openSoon();
+      }
+    }, true);
+  }
 
   render();
 })();
