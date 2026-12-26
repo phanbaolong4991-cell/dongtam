@@ -2209,3 +2209,24 @@ body.kraft .faq-list details p {
 /* ===== HẾT KHỐI THÔNG BÁO ===== */
 
 a[href^="tel:"] { white-space: nowrap; }
+
+/* ===== Bảng chọn người liên hệ (nút Gọi/Zalo nổi, chỉ trên điện thoại) ===== */
+.qc-sheet { display: none; }
+@media (max-width: 768px) {
+  .qc-sheet:not([hidden]) {
+    display: block; position: fixed; right: 12px; bottom: 120px; z-index: 1150;
+    width: min(300px, calc(100vw - 24px)); padding: 16px 14px 14px;
+    background: #efe4cb; color: #2a1a0e; border: 2px solid #d8bb86; border-radius: 10px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  }
+}
+.qc-sheet h2 { margin: 0 0 10px; font-size: 1.05rem; color: #073b1d; padding-right: 30px; }
+.qc-sheet-close { position: absolute; top: 4px; right: 6px; width: 36px; height: 36px; background: none; border: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #2a1a0e; }
+.qc-person { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px dashed rgba(42, 26, 14, 0.3); }
+.qc-person div { flex: 1; min-width: 0; }
+.qc-person strong { display: block; }
+.qc-person span { font-size: 0.8rem; color: #5a4632; }
+.qc-person a { padding: 8px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+.qc-p-call { background: #073b1d; color: #efe4cb; }
+.qc-p-zalo { background: #d8bb86; color: #2a1a0e; }
+.qc-sheet a:focus-visible, .qc-sheet-close:focus-visible { outline: 3px solid #073b1d; outline-offset: 2px; }
