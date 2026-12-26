@@ -2169,3 +2169,9 @@ body.kraft .faq-list details p {
     transition: none;
   }
 }
+
+/* ===== TẠM ẨN GIÁ VÀ QUY CÁCH (sản phẩm chưa phải thật) =====
+   Muốn hiện lại khi có sản phẩm thật: XÓA khối này (từ dòng này đến dấu kết thúc bên dưới). ===== */
+.product-card .product-price,
+.product-card .product-options { display: none !important; }
+/* ===== HẾT KHỐI TẠM ẨN ===== */
