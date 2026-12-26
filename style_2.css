@@ -2210,23 +2210,36 @@ body.kraft .faq-list details p {
 
 a[href^="tel:"] { white-space: nowrap; }
 
-/* ===== Bảng chọn người liên hệ (nút Gọi/Zalo nổi, chỉ trên điện thoại) ===== */
-.qc-sheet { display: none; }
-@media (max-width: 768px) {
-  .qc-sheet:not([hidden]) {
-    display: block; position: fixed; right: 12px; bottom: 120px; z-index: 1150;
-    width: min(300px, calc(100vw - 24px)); padding: 16px 14px 14px;
-    background: #efe4cb; color: #2a1a0e; border: 2px solid #d8bb86; border-radius: 10px;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-  }
+/* ===== Nút Gọi/Zalo nổi trên máy tính (điện thoại đã có ở trên) ===== */
+@media (min-width: 769px) {
+  .quick-contact { position: fixed; right: 24px; bottom: 24px; z-index: 900; display: flex; flex-direction: column; gap: 12px; }
+  .quick-contact a { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); font-family: var(--home-body, 'Montserrat', sans-serif); font-size: 0.8rem; font-weight: 700; transition: transform 0.2s ease; }
+  .quick-contact a:hover { transform: translateY(-3px); }
+  .quick-contact .qc-call { background: var(--green-deep); color: var(--gold); border: 2px solid var(--gold); }
+  .quick-contact .qc-call svg { width: 26px; height: 26px; }
+  .quick-contact .qc-zalo { background: var(--gold); color: var(--green-deep); }
+  .quick-contact a:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
 }
-.qc-sheet h2 { margin: 0 0 10px; font-size: 1.05rem; color: #073b1d; padding-right: 30px; }
-.qc-sheet-close { position: absolute; top: 4px; right: 6px; width: 36px; height: 36px; background: none; border: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #2a1a0e; }
-.qc-person { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px dashed rgba(42, 26, 14, 0.3); }
-.qc-person div { flex: 1; min-width: 0; }
-.qc-person strong { display: block; }
-.qc-person span { font-size: 0.8rem; color: #5a4632; }
-.qc-person a { padding: 8px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
-.qc-p-call { background: #073b1d; color: #efe4cb; }
-.qc-p-zalo { background: #d8bb86; color: #2a1a0e; }
-.qc-sheet a:focus-visible, .qc-sheet-close:focus-visible { outline: 3px solid #073b1d; outline-offset: 2px; }
+
+/* ===== Bảng chọn người liên hệ (bấm nút Gọi hoặc Zalo nổi) ===== */
+.qc-sheet {
+  position: fixed; right: 16px; bottom: 124px; z-index: 1150;
+  width: min(310px, calc(100vw - 32px)); padding: 18px 16px 12px;
+  background: #efe4cb; color: #2a1a0e; border: 2px solid #d8bb86; border-radius: 12px;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.4);
+  transform-origin: bottom right; animation: qc-pop 0.22s ease;
+}
+.qc-sheet[hidden] { display: none; }
+@keyframes qc-pop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: none; } }
+@media (min-width: 769px) { .qc-sheet { right: 24px; bottom: 148px; } }
+@media (prefers-reduced-motion: reduce) { .qc-sheet { animation: none; } }
+.qc-sheet h2 { margin: 0 0 12px; font-size: 1.1rem; color: #073b1d; padding-right: 32px; }
+.qc-sheet-close { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; background: none; border: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #2a1a0e; }
+.qc-person { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px; border-radius: 10px; background: #fbf5e6; border: 1px solid #d8bb86; color: #2a1a0e; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; }
+.qc-person:hover { background: #fff; transform: translateY(-2px); }
+.qc-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #073b1d; color: #d8bb86; font-weight: 700; font-size: 0.7rem; }
+.qc-ico svg { width: 20px; height: 20px; }
+.qc-person.zalo .qc-ico { background: #d8bb86; color: #073b1d; }
+.qc-person strong { display: block; font-size: 1rem; }
+.qc-person span { font-size: 0.95rem; color: #073b1d; font-weight: 600; white-space: nowrap; }
+.qc-person:focus-visible, .qc-sheet-close:focus-visible { outline: 3px solid #073b1d; outline-offset: 2px; }
