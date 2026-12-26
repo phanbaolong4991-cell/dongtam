@@ -2207,3 +2207,5 @@ body.kraft .faq-list details p {
   .soon-overlay, .soon-box { transition: none; }
 }
 /* ===== HẾT KHỐI THÔNG BÁO ===== */
+
+a[href^="tel:"] { white-space: nowrap; }
