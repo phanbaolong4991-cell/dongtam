@@ -15,8 +15,28 @@
     scriptUrl: 'https://script.google.com/macros/s/AKfycbyk-E6cIVqMfF6A0bu1lKSHbFTK6NR53EgfcpiVWR_3qaniXMVclkEiSQADG2r71Bpu/exec',
     // Số điện thoại hiển thị khi cần khách gọi trực tiếp
     hotline: '0338 851 369',
-    storeName: 'Đồng Tâm D&T Coffee'
+    storeName: 'Đồng Tâm D&T Coffee',
+    // TẠM THỜI: true = nút sản phẩm chỉ mở Zalo của quán, không dùng giỏ hàng.
+    // Khi bộ máy hoàn thiện, đổi thành false để dùng lại giỏ hàng.
+    zaloOnly: true
   };
+
+  // ---------- CHẾ ĐỘ CHỈ DÙNG ZALO (tạm thời) ----------
+  if (CONFIG.zaloOnly) {
+    var zaloUrl = 'https://zalo.me/' + CONFIG.zaloPhone;
+    var zaloBtns = document.querySelectorAll('.add-to-cart');
+    for (var zi = 0; zi < zaloBtns.length; zi++) {
+      var zb = zaloBtns[zi];
+      var za = document.createElement('a');
+      za.className = zb.className.replace('add-to-cart', 'zalo-order');
+      za.href = zaloUrl;
+      za.target = '_blank';
+      za.rel = 'noopener';
+      za.textContent = 'Đặt Qua Zalo';
+      zb.parentNode.replaceChild(za, zb);
+    }
+    return;
+  }
 
   var STORAGE_KEY = 'dt_cart_v1';
   var MAX_QTY = 99;
