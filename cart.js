@@ -664,13 +664,13 @@
     soonTitle.id = 'soonTitle';
     var soonText = el('p', null, 'Chức năng giỏ hàng đang được hoàn thiện. Xin vui lòng liên hệ qua Zalo hoặc gọi điện để đặt hàng.');
     var soonActions = el('div', 'soon-actions');
-    var soonZalo = el('a', 'btn', 'Zalo John Phan (Founder)');
+    var soonZalo = el('a', 'btn', 'Zalo John Phan');
     soonZalo.href = 'https://zalo.me/' + CONFIG.zaloPhone;
     soonZalo.target = '_blank';
     soonZalo.rel = 'noopener';
     var soonCall = el('a', 'btn btn-outline', 'Gọi ' + CONFIG.hotline);
     soonCall.href = 'tel:' + CONFIG.zaloPhone;
-    var soonZalo2 = el('a', 'btn', 'Zalo Anh Công (Quản trị viên)');
+    var soonZalo2 = el('a', 'btn', 'Zalo Anh Công');
     soonZalo2.href = 'https://zalo.me/0379299299';
     soonZalo2.target = '_blank';
     soonZalo2.rel = 'noopener';

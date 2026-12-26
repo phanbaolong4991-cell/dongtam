@@ -71,8 +71,8 @@
   var box = document.querySelector('.quick-contact');
   if (!box) return;
   var people = [
-    { name: 'John Phan', role: 'Founder', tel: '0338851369', show: '0338 851 369' },
-    { name: 'Anh Công', role: 'Quản trị viên', tel: '0379299299', show: '0379 299 299' }
+    { name: 'John Phan', tel: '0338851369', show: '0338 851 369' },
+    { name: 'Anh Công', tel: '0379299299', show: '0379 299 299' }
   ];
   var sheet = document.createElement('div');
   sheet.className = 'qc-sheet';
@@ -81,7 +81,7 @@
   sheet.hidden = true;
   var html = '<button type="button" class="qc-sheet-close" aria-label="Đóng">\u00d7</button><h2>Bạn muốn liên hệ ai?</h2>';
   people.forEach(function (x) {
-    html += '<div class="qc-person"><div><strong>' + x.name + '</strong><span>' + x.role + ' <br>' + x.show + '</span></div>' +
+    html += '<div class="qc-person"><div><strong>' + x.name + '</strong><span>' + x.show + '</span></div>' +
       '<a href="tel:' + x.tel + '" class="qc-p-call">Gọi</a>' +
       '<a href="https://zalo.me/' + x.tel + '" target="_blank" rel="noopener" class="qc-p-zalo">Zalo</a></div>';
   });
