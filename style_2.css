@@ -3,7 +3,6 @@
    Phong cách: Rustic Luxury
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
 :root {
   --green-deep: #073b1d;
@@ -12,8 +11,8 @@
   --cream: #fdfbf7;
   --text-dark: #333333;
   --text-light: #f9f9f9;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Montserrat', sans-serif;
+  --font-heading: 'Times New Roman', Times, serif;
+  --font-body: 'Times New Roman', Times, serif;
 }
 
 * {
@@ -886,8 +885,8 @@ body.kraft {
   --ink: #2a1a0e;
   --ink-soft: #5a4630;
   --gold-text: #6b5000; /* chữ vàng trên nền giấy, tương phản >= 4.5:1 */
-  --home-heading: 'Bitter', 'Playfair Display', Georgia, serif;
-  --home-body: 'Be Vietnam Pro', 'Montserrat', sans-serif;
+  --home-heading: 'Times New Roman', Times, serif;
+  --home-body: 'Times New Roman', Times, serif;
   font-family: var(--home-body);
   background-color: var(--paper);
   color: var(--ink);
@@ -1620,7 +1619,7 @@ body.kraft .cart-empty {
     height: 52px;
     border-radius: 50%;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-    font-family: var(--home-body, 'Montserrat', sans-serif);
+    font-family: var(--home-body);
     font-size: 0.78rem;
     font-weight: 700;
   }
@@ -2213,7 +2212,7 @@ a[href^="tel:"] { white-space: nowrap; }
 /* ===== Nút Gọi/Zalo nổi trên máy tính (điện thoại đã có ở trên) ===== */
 @media (min-width: 769px) {
   .quick-contact { position: fixed; right: 24px; bottom: 24px; z-index: 900; display: flex; flex-direction: column; gap: 12px; }
-  .quick-contact a { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); font-family: var(--home-body, 'Montserrat', sans-serif); font-size: 0.8rem; font-weight: 700; transition: transform 0.2s ease; }
+  .quick-contact a { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); font-family: var(--home-body); font-size: 0.8rem; font-weight: 700; transition: transform 0.2s ease; }
   .quick-contact a:hover { transform: translateY(-3px); }
   .quick-contact .qc-call { background: var(--green-deep); color: var(--gold); border: 2px solid var(--gold); }
   .quick-contact .qc-call svg { width: 26px; height: 26px; }
@@ -2243,3 +2242,6 @@ a[href^="tel:"] { white-space: nowrap; }
 .qc-person strong { display: block; font-size: 1rem; }
 .qc-person span { font-size: 0.95rem; color: #073b1d; font-weight: 600; white-space: nowrap; }
 .qc-person:focus-visible, .qc-sheet-close:focus-visible { outline: 3px solid #073b1d; outline-offset: 2px; }
+
+/* Mọi chữ dùng Times New Roman, kể cả ô nhập và nút */
+body, button, input, select, textarea { font-family: 'Times New Roman', Times, serif; }
